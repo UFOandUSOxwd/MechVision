@@ -1,0 +1,52 @@
+MechVision: Mechanical Part Classification and Defect Detection Using Deep Learning
+
+Project description
+MechVision is a Streamlit web application for classifying mechanical parts and detecting visible defects. The app supports a classroom-ready demo mode and includes extension points for real deep-learning models such as MobileNetV3, ResNet50, EfficientNet-B0, YOLO, U-Net, and PatchCore-style anomaly detection.
+
+Data source
+This project is designed to use a combination of public industrial inspection datasets and a custom mechanical-part dataset. Recommended public datasets include MVTec AD, NEU Surface Defect Database, DAGM 2007, and KolektorSDD/KolektorSDD2. The custom dataset should be organized by part type and defect type.
+
+Required packages
+Install the app dependencies with:
+pip install -r requirements.txt
+
+Main required packages:
+streamlit
+pillow
+numpy
+
+Optional training packages are listed in requirements-training.txt:
+torch
+torchvision
+ultralytics
+opencv-python
+scikit-learn
+
+How to run the web app
+Option 1:
+Double-click run_app.bat.
+
+Option 2:
+Open PowerShell in this folder and run:
+.\run_app.ps1
+
+Option 3:
+Run manually:
+python -m streamlit run main.py
+
+If Python or Streamlit is not on PATH on this computer, use:
+"C:\Users\11581\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m streamlit run main.py
+
+The file main.py is the main source file requested by the submission format. The file app.py contains the same Streamlit application and is included for Streamlit Cloud deployment compatibility.
+
+How to train models
+Classification training examples:
+python train_classifier.py --model mobilenet_v3 --epochs 10
+python train_classifier.py --model resnet50 --epochs 10
+python train_classifier.py --model efficientnet_b0 --epochs 10
+
+YOLO defect detection example:
+python train_yolo_defects.py --model yolov8n.pt --epochs 50
+
+Notes
+The included app can run without trained weights by using a deterministic demo predictor. To use real models, train a classifier or detector, save the weights into a models folder, and connect the loading logic inside load_custom_model(), predict_part_class(), and detect_defects().
